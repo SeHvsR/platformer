@@ -6,7 +6,7 @@ import javax.swing.SwingUtilities;
 public class Main {
         public static void main(String[] args) {
             SwingUtilities.invokeLater(() -> {
-                JFrame frame = new JFrame("Platromer");
+                JFrame frame = new JFrame("Platfomer");
                 GamePanel gamepanel = new GamePanel();
                 frame.add(gamepanel);
                 frame.pack();
