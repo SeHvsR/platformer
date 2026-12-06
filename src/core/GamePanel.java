@@ -3,7 +3,8 @@ package core;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
-import java.awt.Color;
+import entities.Player;
+
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -12,19 +13,21 @@ import java.awt.event.ActionListener;
 
 public class GamePanel extends JPanel implements ActionListener{
 
+    private final Player player = new Player(100,100);
+    private final Input input = new Input();
     private final Timer timer = new Timer(16, this);
-    private double x = 100;
 
-    public GamePanel() {
-        this.setPreferredSize(new Dimension(800, 600));   
+    public GamePanel(){
+        setPreferredSize(new Dimension(800, 600));
+        setFocusable(true);
+        addKeyListener(input);
     }
     
     @Override 
     protected void paintComponent (Graphics g) {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g; 
-        g2.setColor(Color.BLUE);
-        g2.fillRect((int) x, 0, 50, 50);
+        player.draw(g2);
     }
 
     public void start(){
@@ -37,9 +40,6 @@ public class GamePanel extends JPanel implements ActionListener{
         repaint();
     }
     private void update() {
-        x += 2;
-        if (x > 800){
-            x =0;
-        }
+        player.update(input);
     }
 }
