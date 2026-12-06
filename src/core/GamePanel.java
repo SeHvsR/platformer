@@ -5,6 +5,7 @@ import javax.swing.Timer;
 
 import entities.Player;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -28,6 +29,8 @@ public class GamePanel extends JPanel implements ActionListener{
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g; 
         player.draw(g2);
+        g2.setColor(Color.DARK_GRAY);
+        g2.drawLine(0, 500, 800, 500);
     }
 
     public void start(){

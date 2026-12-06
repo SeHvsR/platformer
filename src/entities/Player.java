@@ -7,6 +7,9 @@ import java.awt.Graphics2D;
 
 public class Player extends Entity {
 
+    private static final double MOVE_SPEED = 4.0;
+    private static final double JUMP_SPEED = 10.0;
+
     public Player(double x, double y){
         super(x, y, 32, 48);
     }
@@ -14,12 +17,32 @@ public class Player extends Entity {
     public void update(Input input){
         vx = 0;
         if (input.left) {
-            vx -= 4;
+            vx -= MOVE_SPEED;
         }
          if (input.right) {
-            vx += 4;
+            vx += MOVE_SPEED;
         }
+
+        if (input.jump && onGround) {
+            vy = -JUMP_SPEED;
+        }
+
+        vy += GRAVITY;
+        if (vy > MAX_FALL){
+            vy = MAX_FALL;
+        }
+        
         x += vx;
+        y += vy;
+
+        if( y + height >= 500){
+            y = 500 - height;
+            vy = 0;
+            onGround = true;
+        }
+        else{
+            onGround = false;
+        }
     }
 
     @Override 

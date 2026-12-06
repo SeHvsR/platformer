@@ -7,6 +7,9 @@ public abstract class Entity {
     protected double x, y;
     protected double vx, vy;
     protected int width, height;
+    protected static final double GRAVITY = 0.6;
+    protected static final double MAX_FALL = 15;
+    protected boolean onGround;
 
     public Entity(double x, double y, int width, int height){
         this.x = x;
