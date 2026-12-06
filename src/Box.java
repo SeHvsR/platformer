@@ -19,17 +19,4 @@ public class Box {
         return (this.x < other.x + other.width && this.x + this.width > other.x &&
                 this.y < other.y + other.height && this.y + this.height > other.y);
     }
-
-    public void printMap() {
-        char[][] map = new char[3][5];
-        map[0][2] = '#';
-        
-        for (int row = 0; row < map.length; row++) {
-            for (int col = 0; col < map[row].length; col++){
-                System.out.print(map[row][col]);
-            }
-            System.out.println();       
-        }
-    }
-
 }
