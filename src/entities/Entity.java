@@ -2,6 +2,7 @@ package entities;
 
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import level.Level;
 
 public abstract class Entity {
     protected double x, y;

@@ -35,8 +35,8 @@ public class Player extends Entity {
         x += vx;
         y += vy;
 
-        if( y + height >= 500){
-            y = 500 - height;
+        if( y + height >= 512){
+            y = 512 - height;
             vy = 0;
             onGround = true;
         }

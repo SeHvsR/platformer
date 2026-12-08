@@ -4,6 +4,8 @@ import javax.swing.JPanel;
 import javax.swing.Timer;
 
 import entities.Player;
+import level.Level;
+import level.LevelLoader;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -14,7 +16,8 @@ import java.awt.event.ActionListener;
 
 public class GamePanel extends JPanel implements ActionListener{
 
-    private final Player player = new Player(100,100);
+    private final Level level = LevelLoader.load("res/levels/level1.txt");
+    private final Player player = new Player(level.getStartX(), level.getStartY());
     private final Input input = new Input();
     private final Timer timer = new Timer(16, this);
 
@@ -29,8 +32,7 @@ public class GamePanel extends JPanel implements ActionListener{
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g; 
         player.draw(g2);
-        g2.setColor(Color.DARK_GRAY);
-        g2.drawLine(0, 500, 800, 500);
+        level.draw(g2);
     }
 
     public void start(){
