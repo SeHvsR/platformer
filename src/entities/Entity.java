@@ -30,4 +30,48 @@ public abstract class Entity {
     }
 
     public abstract void draw(Graphics2D g);
-}
+
+    protected void moveAndCollide(Level level){
+        x += vx;
+        int left = (int) Math.floor(x / Level.TILE);
+        int right = (int) Math.ceil((x + width) / Level.TILE) - 1;
+        int top = (int) Math.floor(y / Level.TILE);
+        int botton = (int) Math.ceil((y + height) / Level.TILE) - 1;
+
+        for (int r = top; r <= botton; r++){
+            for(int c = left; c <= right; c++){
+                if(level.isSolid(c, r)){
+                    if( vx > 0){
+                        x = c * Level.TILE - width;
+                    }
+                    if( vx < 0){
+                        x = (c+1) * Level.TILE;
+                    }
+                }
+            }
+        }
+        onGround = false;
+
+        y += vy;
+        left = (int) Math.floor(x / Level.TILE);
+        right = (int) Math.ceil((x + width) / Level.TILE) - 1;
+        top = (int) Math.floor(y / Level.TILE);
+        botton = (int) Math.ceil((y + height) / Level.TILE) - 1;
+        
+        for(int r = top; r <= botton; r++){
+            for(int c = left; c <= right; c++){
+                if(level.isSolid(c, r)){
+                    if( vy > 0){
+                        y = r * Level.TILE - height;
+                        vy = 0;
+                        onGround = true;
+                    }
+                    if (vy < 0){
+                        y = (r+1) * Level.TILE;
+                        vy = 0;
+                    }
+                }
+                }
+            }
+        }
+    }

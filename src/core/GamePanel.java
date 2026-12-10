@@ -45,6 +45,6 @@ public class GamePanel extends JPanel implements ActionListener{
         repaint();
     }
     private void update() {
-        player.update(input);
+        player.update(input, level);
     }
 }

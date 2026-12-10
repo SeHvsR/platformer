@@ -4,7 +4,7 @@ import core.Input;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-
+import level.Level;
 public class Player extends Entity {
 
     private static final double MOVE_SPEED = 4.0;
@@ -14,7 +14,7 @@ public class Player extends Entity {
         super(x, y, 32, 48);
     }
 
-    public void update(Input input){
+    public void update(Input input, Level level){
         vx = 0;
         if (input.left) {
             vx -= MOVE_SPEED;
@@ -32,17 +32,7 @@ public class Player extends Entity {
             vy = MAX_FALL;
         }
         
-        x += vx;
-        y += vy;
-
-        if( y + height >= 512){
-            y = 512 - height;
-            vy = 0;
-            onGround = true;
-        }
-        else{
-            onGround = false;
-        }
+        moveAndCollide(level);
     }
 
     @Override 
