@@ -2,6 +2,10 @@ package level;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.util.ArrayList;
+import java.util.List;
+
+import entities.Coin;
 
 public class Level {
     public static final int TILE = 32;
@@ -39,6 +43,9 @@ public class Level {
                 }
             }
         }
+        for (Coin coin : coins){
+            coin.draw(g);
+        }
     }
 
     public void setStart(double x, double y){
@@ -49,4 +56,10 @@ public class Level {
     public double getStartY(){return startY;}
     public int getCols(){return cols;}
     public int getRows(){return rows;}
+
+    private final List<Coin> coins = new ArrayList<>();
+
+    public List<Coin> getCoins() {
+        return coins;
+    }
 }
