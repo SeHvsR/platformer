@@ -64,5 +64,9 @@ public class GamePanel extends JPanel implements ActionListener{
             }
             return false;
         });
+
+        for (Enemy enemy : level.getEnemies()){
+            
+        }
     }
 }
