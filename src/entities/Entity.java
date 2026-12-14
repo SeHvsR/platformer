@@ -11,6 +11,7 @@ public abstract class Entity {
     protected static final double GRAVITY = 0.6;
     protected static final double MAX_FALL = 15;
     protected boolean onGround;
+    protected boolean hitWall;
 
     public Entity(double x, double y, int width, int height){
         this.x = x;
@@ -32,6 +33,7 @@ public abstract class Entity {
     public abstract void draw(Graphics2D g);
 
     protected void moveAndCollide(Level level){
+        hitWall = false;
         x += vx;
         int left = (int) Math.floor(x / Level.TILE);
         int right = (int) Math.ceil((x + width) / Level.TILE) - 1;
@@ -47,6 +49,7 @@ public abstract class Entity {
                     if( vx < 0){
                         x = (c+1) * Level.TILE;
                     }
+                    hitWall = true;
                 }
             }
         }
@@ -74,4 +77,13 @@ public abstract class Entity {
                 }
             }
         }
+
+        protected void applyGravity(){
+            vy += GRAVITY;
+            if (vy > MAX_FALL){
+                vy = MAX_FALL;
+            }
+        }
+
+        public double getVy() { return vy; }
     }
