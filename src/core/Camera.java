@@ -14,6 +14,4 @@ public class Camera {
 
         x = Math.max(0, Math.min(x, levelWidthPx - screenWidth));
     }
-
-    
 }

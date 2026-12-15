@@ -6,6 +6,7 @@ import javax.swing.Timer;
 import entities.Player;
 import level.Level;
 import level.LevelLoader;
+import entities.Enemy;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -42,6 +43,7 @@ public class GamePanel extends JPanel implements ActionListener{
         g2.setColor(Color.black);
         g2.setFont(new Font("Arial", Font.BOLD, 20));
         g2.drawString("Score: " + score, 20, 30);
+        g2.drawString("Lives: " + player.getLives(), 20, 55);
     }
 
     public void start(){
@@ -65,8 +67,29 @@ public class GamePanel extends JPanel implements ActionListener{
             return false;
         });
 
-        for (Enemy enemy : level.getEnemies()){
-            
-        }
+        for (Enemy enemy : level.getEnemies()) {
+    enemy.update(level);
+}
+
+        level.getEnemies().removeIf(enemy -> {
+            if (!player.getBounds().intersects(enemy.getBounds())) {
+                return false;
+            }
+            boolean stomp = player.getVy() > 0
+                    && player.getBounds().getMaxY() < enemy.getBounds().getCenterY();
+            if (stomp) {
+                player.bounce();
+                score += 5;
+                return true;
+            }
+            if (!player.isInvulnerable()) {
+                player.hit();
+            }
+            return false;
+        });
+
+        if (player.getY() > level.getRows() * Level.TILE) {
+            player.hit();
+        }   
     }
 }

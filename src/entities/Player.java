@@ -45,7 +45,7 @@ public class Player extends Entity {
 
     @Override 
     public void draw(Graphics2D g) {
-        if (invulnerable > 0 || (invulnerable / 5 )%2 ==0){
+        if (invulnerable > 0 && (invulnerable / 5 )%2 ==0){
             return;
         }
         g.setColor(Color.BLUE);
@@ -69,6 +69,6 @@ public class Player extends Entity {
         x = startX;
         y = startY;
         vx = 0;
-        vy = y;
+        vy = 0;
     }
 }

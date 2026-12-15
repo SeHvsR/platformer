@@ -6,6 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import entities.Coin;
+import entities.Enemy;
+import entities.*;
 
 public class Level {
     public static final int TILE = 32;
@@ -15,6 +17,7 @@ public class Level {
     private final int rows;
     private double startX;
     private double startY;
+    private final List<Enemy> enemies = new ArrayList<>();
 
     public Level(char[][] tiles){
         this.tiles = tiles;
@@ -43,9 +46,13 @@ public class Level {
                 }
             }
         }
-        for (Coin coin : coins){
+        for (Coin coin : coins) {
             coin.draw(g);
         }
+        for (Enemy enemy : enemies) {
+            enemy.draw(g);
+        }
+        for (Enemy enemy : enemies) { enemy.draw(g); }
     }
 
     public void setStart(double x, double y){
@@ -58,8 +65,7 @@ public class Level {
     public int getRows(){return rows;}
 
     private final List<Coin> coins = new ArrayList<>();
+    public List<Coin> getCoins() { return coins; }
 
-    public List<Coin> getCoins() {
-        return coins;
-    }
+    public List<Enemy> getEnemies() { return enemies; }
 }

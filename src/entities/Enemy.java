@@ -29,5 +29,6 @@ public class Enemy extends Entity{
     @Override
     public void draw(Graphics2D g){
         g.setColor(Color.RED);
+        g.fillRect((int) x, (int) y, width, height);
     }
 }

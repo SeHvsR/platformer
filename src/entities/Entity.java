@@ -85,4 +85,5 @@ public abstract class Entity {
             }
         }
 
+        public double getVy() { return vy; }
     }
